@@ -1,0 +1,36 @@
+# 导入你写的八皇后求解函数
+from queens import solve_n_queens
+
+def test_n_queen_4():
+    """测试 4 皇后问题，正确解数量 = 2"""
+    solutions = solve_n_queens(4)
+    assert len(solutions) == 2, "4 皇后应该只有 2 个解！"
+
+def test_n_queen_8():
+    """测试 8 皇后问题，正确解数量 = 92"""
+    solutions = solve_n_queens(8)
+    assert len(solutions) == 92, "8 皇后应该有 92 个解！"
+
+def test_n_queen_1():
+    """测试边界值 N=1，1 个解"""
+    solutions = solve_n_queens(1)
+    assert len(solutions) == 1
+
+def test_n_queen_2():
+    """测试 N=2，0 个解"""
+    solutions = solve_n_queens(2)
+    assert len(solutions) == 0
+
+def test_n_queen_3():
+    """测试 N=3，0 个解"""
+    solutions = solve_n_queens(3)
+    assert len(solutions) == 0
+
+if __name__ == "__main__":
+    # 运行所有测试
+    test_n_queen_4()
+    test_n_queen_8()
+    test_n_queen_1()
+    test_n_queen_2()
+    test_n_queen_3()
+    print("✅ 所有测试全部通过！")
