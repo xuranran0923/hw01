@@ -1,0 +1,37 @@
+def solve_8_queens():
+    # 存储所有解法
+    solutions = []
+
+    def backtrack(path):
+        row = len(path)
+        # 找到完整解法
+        if row == 8:
+            solutions.append(path.copy())
+            return
+
+        for col in range(8):
+            # 检查是否冲突
+            conflict = False
+            for i in range(row):
+                # 同一列 或 对角线
+                if path[i] == col or abs(row - i) == abs(col - path[i]):
+                    conflict = True
+                    break
+            if not conflict:
+                path.append(col)
+                backtrack(path)
+                path.pop()
+
+    backtrack([])
+    return solutions
+
+
+# 运行求解
+all_solutions = solve_8_queens()
+
+# 输出结果
+print(f"8 皇后一共有 {len(all_solutions)} 种解法\n")
+
+# 打印所有解法
+for idx, sol in enumerate(all_solutions, 1):
+    print(f"第 {idx} 种解法：{sol}")
